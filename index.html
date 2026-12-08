@@ -4,286 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Codedrill: practice coding problems</title>
-<meta name="claude:search" content="Codedrill is a coding practice website built with only HTML and CSS. Pick a problem by difficulty, read the statement, write your solution in an editor box, reveal hints and a reference solution, and tick off problems as solved. Looks like a graph-paper notebook; similar to LeetCode or HackerRank in spirit.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<!-- Hidden state inputs: difficulty filter and solved checkboxes -->
-<input class="sr" type="radio" name="f" id="f-all" checked aria-label="Show all problems">
-<input class="sr" type="radio" name="f" id="f-easy" aria-label="Show easy problems">
-<input class="sr" type="radio" name="f" id="f-med" aria-label="Show medium problems">
-<input class="sr" type="radio" name="f" id="f-hard" aria-label="Show hard problems">
-<input class="sr solve" type="checkbox" id="s-two-sum">
-<input class="sr solve" type="checkbox" id="s-valid-parentheses">
-<input class="sr solve" type="checkbox" id="s-fizz-buzz">
-<input class="sr solve" type="checkbox" id="s-longest-substring">
-<input class="sr solve" type="checkbox" id="s-merge-intervals">
-<input class="sr solve" type="checkbox" id="s-trapping-rain-water">
-
+<input class="sr" type="checkbox" id="nav-toggle" aria-label="Open the menu">
 <header class="top"><div class="wrap">
-  <a class="logo serif" href="#top">Code<span>drill</span></a>
-  <nav><a href="#problems">Problems</a><a href="#how">How it works</a></nav>
+  <a class="logo serif" href="index.html">Code<span>drill</span></a>
+  <label class="burger" for="nav-toggle" aria-hidden="true">☰</label>
+  <nav id="menu" class="menu"><a href="index.html" aria-current="page">Home</a><a href="problems.html">Problems</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
 </div></header>
-
-<div class="wrap" id="top">
-  <section class="hero">
-    <h1>We made practicing code easy.</h1>
-    <p>Solve the problems and improve your coding knowledge!</p>
-    <a class="start" href="#two-sum">Start with Two Sum</a>
-  </section>
-
-  <section id="problems">
-    <div class="filters" role="group" aria-label="Filter by difficulty">
-      <label class="pill" for="f-all">All</label>
-      <label class="pill" for="f-easy">Easy</label>
-      <label class="pill" for="f-med">Medium</label>
-      <label class="pill" for="f-hard">Hard</label>
+<div class="wrap">
+  <section class="home">
+    <div class="hero">
+      <h1>We made practicing code easy.</h1>
+      <p>Solve the problems and improve your coding knowledge!</p>
+      <p><a class="start" href="problems.html">Browse problems</a><a class="ghost" href="about.html">How it works</a></p>
     </div>
-    <div class="grid">
-      <a class="card easy" data-p="two-sum" href="#two-sum"><span class="tick">✓</span>
-        <span class="diff">Easy</span><h3>Two Sum</h3><p>Find two numbers that add up to a target.</p>
-        <div class="tags"><span>Array</span><span>Hash map</span></div></a>
-      <a class="card easy" data-p="valid-parentheses" href="#valid-parentheses"><span class="tick">✓</span>
-        <span class="diff">Easy</span><h3>Valid Parentheses</h3><p>Check that every bracket is closed in the right order.</p>
-        <div class="tags"><span>String</span><span>Stack</span></div></a>
-      <a class="card easy" data-p="fizz-buzz" href="#fizz-buzz"><span class="tick">✓</span>
-        <span class="diff">Easy</span><h3>Fizz Buzz</h3><p>The warm-up everyone has seen, done properly.</p>
-        <div class="tags"><span>Math</span><span>Loops</span></div></a>
-      <a class="card med" data-p="longest-substring" href="#longest-substring"><span class="tick">✓</span>
-        <span class="diff">Medium</span><h3>Longest Unique Substring</h3><p>Find the longest stretch with no repeated characters.</p>
-        <div class="tags"><span>String</span><span>Sliding window</span></div></a>
-      <a class="card med" data-p="merge-intervals" href="#merge-intervals"><span class="tick">✓</span>
-        <span class="diff">Medium</span><h3>Merge Intervals</h3><p>Combine every pair of overlapping ranges.</p>
-        <div class="tags"><span>Array</span><span>Sorting</span></div></a>
-      <a class="card hard" data-p="trapping-rain-water" href="#trapping-rain-water"><span class="tick">✓</span>
-        <span class="diff">Hard</span><h3>Trapping Rain Water</h3><p>Work out how much water an elevation map can hold.</p>
-        <div class="tags"><span>Array</span><span>Two pointers</span></div></a>
-    </div>
-  </section>
-
-  <section class="how" id="how">
-    <h2>How it works</h2>
-    <ol>
-      <li>Open a problem and read the statement and examples.</li>
-      <li>Write your solution in the editor, then run it in your own Python environment to test it.</li>
-      <li>Open the hint if you’re stuck, and the reference solution when you’re done.</li>
-      <li>Tick “Mark as solved” to light up your progress at the bottom of the page.</li>
-      <li>Have Fun!</li>
-    </ol>
-  </section>
-</div>
-
-<!-- Problem 1 -->
-<section class="ws easy" id="two-sum" data-p="two-sum" aria-label="Two Sum">
-  <div class="ws-bar"><a href="#problems">← All problems</a><h2 class="serif">Two Sum</h2><span class="diff">Easy</span></div>
-  <div class="ws-in">
-    <div>
-      <h3>The problem</h3>
-      <p>Given a list of integers <code>nums</code> and an integer <code>target</code>, return the indices of the two numbers that add up to <code>target</code>. Each input has exactly one solution, and you can’t use the same element twice.</p>
-      <h3>Example</h3>
-      <div class="ex"><div>Input: <code>nums = [2, 7, 11, 15], target = 9</code></div><div>Output: <code>[0, 1]</code></div><div>Because <code>nums[0] + nums[1] == 9</code>.</div></div>
-      <h3>Constraints</h3>
-      <ul><li>2 ≤ <code>len(nums)</code> ≤ 10,000</li><li>Exactly one valid answer exists</li></ul>
-    </div>
-    <div class="editor">
-      <div class="edhead"><span>Your solution (Python)</span></div>
-      <textarea class="code" spellcheck="false" aria-label="Solution editor">def two_sum(nums, target):
-    # write your solution here
-    pass</textarea>
-      <p class="note">This site doesn’t run your code. Test it against the examples in your own environment.</p>
-      <details><summary>Hint</summary><p>As you scan the list, remember each value’s index in a dictionary. For every number <code>x</code>, check whether <code>target - x</code> has already been seen.</p></details>
-      <details><summary>Reference solution</summary><pre class="code">def two_sum(nums, target):
+    <pre class="codecard" aria-hidden="true"><span class="c"># Two Sum</span>
+<span class="k">def</span> two_sum(nums, target):
     seen = {}
-    for i, x in enumerate(nums):
-        if target - x in seen:
-            return [seen[target - x], i]
-        seen[x] = i</pre><p class="note">Runs in O(n) time with O(n) extra space.</p></details>
-      <label class="mark" for="s-two-sum"><span class="box"></span>Mark as solved</label>
-    </div>
-  </div>
-</section>
+    <span class="k">for</span> i, x <span class="k">in</span> enumerate(nums):
+        <span class="k">if</span> target - x <span class="k">in</span> seen:
+            <span class="k">return</span> [seen[target - x], i]
+        seen[x] = i<span class="caret"></span></pre>
+  </section>
 
-<!-- Problem 2 -->
-<section class="ws easy" id="valid-parentheses" data-p="valid-parentheses" aria-label="Valid Parentheses">
-  <div class="ws-bar"><a href="#problems">← All problems</a><h2 class="serif">Valid Parentheses</h2><span class="diff">Easy</span></div>
-  <div class="ws-in">
-    <div>
-      <h3>The problem</h3>
-      <p>Given a string <code>s</code> made only of the characters <code>( ) [ ] { }</code>, return <code>True</code> if it’s valid. A string is valid when every opening bracket is closed by the same type of bracket, in the correct order.</p>
-      <h3>Examples</h3>
-      <div class="ex"><div>Input: <code>"()[]{}"</code> → Output: <code>True</code></div><div>Input: <code>"(]"</code> → Output: <code>False</code></div><div>Input: <code>"([)]"</code> → Output: <code>False</code></div></div>
-      <h3>Constraints</h3>
-      <ul><li>1 ≤ <code>len(s)</code> ≤ 10,000</li></ul>
+  <section aria-labelledby="tour">
+    <h2 class="serif" id="tour">Take a quick tour</h2>
+    <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Site tour">
+      <input class="sr" type="radio" name="c" id="c1" checked aria-label="Slide 1">
+      <input class="sr" type="radio" name="c" id="c2" aria-label="Slide 2">
+      <input class="sr" type="radio" name="c" id="c3" aria-label="Slide 3">
+      <div class="slides">
+        <figure class="slide"><img src="images/slide1.svg" alt="A list of problems marked easy, medium and hard"><figcaption><h3>Pick a problem</h3><p>Filter by difficulty and open any problem.</p></figcaption><label class="cbtn prev" for="c3" aria-label="Previous slide">‹</label><label class="cbtn next" for="c2" aria-label="Next slide">›</label></figure>
+        <figure class="slide"><img src="images/slide2.svg" alt="A code editor with a Python solution"><figcaption><h3>Write your solution</h3><p>Use the editor, then open a hint only if you’re stuck.</p></figcaption><label class="cbtn prev" for="c1" aria-label="Previous slide">‹</label><label class="cbtn next" for="c3" aria-label="Next slide">›</label></figure>
+        <figure class="slide"><img src="images/slide3.svg" alt="A row of progress dots, some filled in"><figcaption><h3>Track your progress</h3><p>Tick problems as solved and watch the counter fill up.</p></figcaption><label class="cbtn prev" for="c2" aria-label="Previous slide">‹</label><label class="cbtn next" for="c1" aria-label="Next slide">›</label></figure>
+      </div>
+      <div class="dots"><label for="c1"></label><label for="c2"></label><label for="c3"></label></div>
     </div>
-    <div class="editor">
-      <div class="edhead"><span>Your solution (Python)</span></div>
-      <textarea class="code" spellcheck="false" aria-label="Solution editor">def is_valid(s):
-    # write your solution here
-    pass</textarea>
-      <p class="note">This site doesn’t run your code. Test it against the examples in your own environment.</p>
-      <details><summary>Hint</summary><p>The most recent opening bracket must be the first one closed. Which data structure gives you the latest item first?</p></details>
-      <details><summary>Reference solution</summary><pre class="code">def is_valid(s):
-    pairs = {")": "(", "]": "[", "}": "{"}
-    stack = []
-    for c in s:
-        if c in pairs:
-            if not stack or stack.pop() != pairs[c]:
-                return False
-        else:
-            stack.append(c)
-    return not stack</pre><p class="note">Runs in O(n) time.</p></details>
-      <label class="mark" for="s-valid-parentheses"><span class="box"></span>Mark as solved</label>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- Problem 3 -->
-<section class="ws easy" id="fizz-buzz" data-p="fizz-buzz" aria-label="Fizz Buzz">
-  <div class="ws-bar"><a href="#problems">← All problems</a><h2 class="serif">Fizz Buzz</h2><span class="diff">Easy</span></div>
-  <div class="ws-in">
-    <div>
-      <h3>The problem</h3>
-      <p>Given an integer <code>n</code>, return a list of strings for the numbers 1 to <code>n</code>. Use <code>"FizzBuzz"</code> for multiples of both 3 and 5, <code>"Fizz"</code> for multiples of 3, <code>"Buzz"</code> for multiples of 5, and the number itself as a string otherwise.</p>
-      <h3>Example</h3>
-      <div class="ex"><div>Input: <code>n = 5</code></div><div>Output: <code>["1", "2", "Fizz", "4", "Buzz"]</code></div></div>
-      <h3>Constraints</h3>
-      <ul><li>1 ≤ <code>n</code> ≤ 10,000</li></ul>
+  <section aria-labelledby="why">
+    <h2 class="serif" id="why">Why Codedrill</h2>
+    <div class="grid">
+      <div class="card easy"><h3>Short and focused</h3><p>One problem per screen, with examples and constraints right next to your editor.</p></div>
+      <div class="card med"><h3>Hints, not spoilers</h3><p>Hints and reference solutions stay folded away until you open them.</p></div>
+      <div class="card hard"><h3>Progress you can see</h3><p>Tick off problems and watch the counter fill up.</p></div>
     </div>
-    <div class="editor">
-      <div class="edhead"><span>Your solution (Python)</span></div>
-      <textarea class="code" spellcheck="false" aria-label="Solution editor">def fizz_buzz(n):
-    # write your solution here
-    pass</textarea>
-      <p class="note">This site doesn’t run your code. Test it against the examples in your own environment.</p>
-      <details><summary>Hint</summary><p>Order matters. A multiple of 15 is also a multiple of 3 and 5, so check it first.</p></details>
-      <details><summary>Reference solution</summary><pre class="code">def fizz_buzz(n):
-    out = []
-    for i in range(1, n + 1):
-        if i % 15 == 0:
-            out.append("FizzBuzz")
-        elif i % 3 == 0:
-            out.append("Fizz")
-        elif i % 5 == 0:
-            out.append("Buzz")
-        else:
-            out.append(str(i))
-    return out</pre></details>
-      <label class="mark" for="s-fizz-buzz"><span class="box"></span>Mark as solved</label>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- Problem 4 -->
-<section class="ws med" id="longest-substring" data-p="longest-substring" aria-label="Longest Unique Substring">
-  <div class="ws-bar"><a href="#problems">← All problems</a><h2 class="serif">Longest Unique Substring</h2><span class="diff">Medium</span></div>
-  <div class="ws-in">
-    <div>
-      <h3>The problem</h3>
-      <p>Given a string <code>s</code>, return the length of the longest substring that contains no repeated characters.</p>
-      <h3>Examples</h3>
-      <div class="ex"><div>Input: <code>"abcabcbb"</code> → Output: <code>3</code> (<code>"abc"</code>)</div><div>Input: <code>"bbbbb"</code> → Output: <code>1</code></div><div>Input: <code>"pwwkew"</code> → Output: <code>3</code> (<code>"wke"</code>)</div></div>
-      <h3>Constraints</h3>
-      <ul><li>0 ≤ <code>len(s)</code> ≤ 50,000</li></ul>
-    </div>
-    <div class="editor">
-      <div class="edhead"><span>Your solution (Python)</span></div>
-      <textarea class="code" spellcheck="false" aria-label="Solution editor">def length_of_longest_substring(s):
-    # write your solution here
-    pass</textarea>
-      <p class="note">This site doesn’t run your code. Test it against the examples in your own environment.</p>
-      <details><summary>Hint</summary><p>Keep a window with a start index. When you meet a character already inside the window, move the start just past its previous position.</p></details>
-      <details><summary>Reference solution</summary><pre class="code">def length_of_longest_substring(s):
-    last, start, best = {}, 0, 0
-    for i, c in enumerate(s):
-        if c in last and last[c] &gt;= start:
-            start = last[c] + 1
-        last[c] = i
-        best = max(best, i - start + 1)
-    return best</pre><p class="note">Runs in O(n) time.</p></details>
-      <label class="mark" for="s-longest-substring"><span class="box"></span>Mark as solved</label>
-    </div>
-  </div>
-</section>
-
-<!-- Problem 5 -->
-<section class="ws med" id="merge-intervals" data-p="merge-intervals" aria-label="Merge Intervals">
-  <div class="ws-bar"><a href="#problems">← All problems</a><h2 class="serif">Merge Intervals</h2><span class="diff">Medium</span></div>
-  <div class="ws-in">
-    <div>
-      <h3>The problem</h3>
-      <p>Given a list of intervals <code>[start, end]</code>, merge all overlapping intervals and return the non-overlapping intervals that cover the same ranges.</p>
-      <h3>Example</h3>
-      <div class="ex"><div>Input: <code>[[1,3], [2,6], [8,10], [15,18]]</code></div><div>Output: <code>[[1,6], [8,10], [15,18]]</code></div><div>Because <code>[1,3]</code> and <code>[2,6]</code> overlap.</div></div>
-      <h3>Constraints</h3>
-      <ul><li>1 ≤ <code>len(intervals)</code> ≤ 10,000</li><li>Intervals are not guaranteed to be sorted</li></ul>
-    </div>
-    <div class="editor">
-      <div class="edhead"><span>Your solution (Python)</span></div>
-      <textarea class="code" spellcheck="false" aria-label="Solution editor">def merge(intervals):
-    # write your solution here
-    pass</textarea>
-      <p class="note">This site doesn’t run your code. Test it against the examples in your own environment.</p>
-      <details><summary>Hint</summary><p>Sort by start time first. Then each interval either overlaps the last merged one, or it begins a new one.</p></details>
-      <details><summary>Reference solution</summary><pre class="code">def merge(intervals):
-    intervals.sort(key=lambda x: x[0])
-    out = [intervals[0]]
-    for s, e in intervals[1:]:
-        if s &lt;= out[-1][1]:
-            out[-1][1] = max(out[-1][1], e)
-        else:
-            out.append([s, e])
-    return out</pre><p class="note">Runs in O(n log n) time, dominated by the sort.</p></details>
-      <label class="mark" for="s-merge-intervals"><span class="box"></span>Mark as solved</label>
-    </div>
-  </div>
-</section>
-
-<!-- Problem 6 -->
-<section class="ws hard" id="trapping-rain-water" data-p="trapping-rain-water" aria-label="Trapping Rain Water">
-  <div class="ws-bar"><a href="#problems">← All problems</a><h2 class="serif">Trapping Rain Water</h2><span class="diff">Hard</span></div>
-  <div class="ws-in">
-    <div>
-      <h3>The problem</h3>
-      <p>Given a list <code>height</code> where each value is the height of a bar of width 1, compute how much water the bars can trap after it rains.</p>
-      <h3>Example</h3>
-      <div class="ex"><div>Input: <code>[0,1,0,2,1,0,1,3,2,1,2,1]</code></div><div>Output: <code>6</code></div></div>
-      <h3>Constraints</h3>
-      <ul><li>1 ≤ <code>len(height)</code> ≤ 20,000</li><li>0 ≤ <code>height[i]</code> ≤ 100,000</li></ul>
-    </div>
-    <div class="editor">
-      <div class="edhead"><span>Your solution (Python)</span></div>
-      <textarea class="code" spellcheck="false" aria-label="Solution editor">def trap(height):
-    # write your solution here
-    pass</textarea>
-      <p class="note">This site doesn’t run your code. Test it against the examples in your own environment.</p>
-      <details><summary>Hint</summary><p>The water above a bar is the smaller of the tallest bar to its left and right, minus the bar’s own height. Two pointers moving inward let you track this in one pass.</p></details>
-      <details><summary>Reference solution</summary><pre class="code">def trap(height):
-    l, r = 0, len(height) - 1
-    lmax = rmax = water = 0
-    while l &lt; r:
-        if height[l] &lt; height[r]:
-            lmax = max(lmax, height[l])
-            water += lmax - height[l]
-            l += 1
-        else:
-            rmax = max(rmax, height[r])
-            water += rmax - height[r]
-            r -= 1
-    return water</pre><p class="note">Runs in O(n) time with O(1) extra space.</p></details>
-      <label class="mark" for="s-trapping-rain-water"><span class="box"></span>Mark as solved</label>
-    </div>
-  </div>
-</section>
-
-<!-- Progress, last in the document so the counter has its final value -->
-<div class="dock" aria-live="polite">
-  <span class="count"></span>
-  <span class="pips" aria-hidden="true">
-    <span class="pip" data-p="two-sum"></span><span class="pip" data-p="valid-parentheses"></span><span class="pip" data-p="fizz-buzz"></span>
-    <span class="pip" data-p="longest-substring"></span><span class="pip" data-p="merge-intervals"></span><span class="pip" data-p="trapping-rain-water"></span>
-  </span>
+  <p class="cta"><a class="start" href="problems.html#two-sum">Start with Two Sum</a></p>
 </div>
-
+<footer class="wrap">Codedrill. A little practice every day.</footer>
 </body>
 </html>
