@@ -1,0 +1,101 @@
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f5f6f8;--grid:#e4e7ee;--surface:#fff;--text:#14182b;--muted:#5c6378;--line:#d9dde7;--accent:#2b4bff;--on-accent:#fff;
+  --easy:#12805c;--med:#b45f06;--hard:#c42b3b;--code-bg:#11152b;--code-fg:#e6e9f5;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1020;--grid:#171c33;--surface:#151a2f;--text:#e8ebf7;--muted:#9aa2bd;--line:#262c48;--accent:#7b93ff;--on-accent:#0d1020;
+  --easy:#3ddba0;--med:#f3a54a;--hard:#ff7b88;--code-bg:#090c1a;--code-fg:#e6e9f5;}}
+:root[data-theme="dark"]{
+  --bg:#0d1020;--grid:#171c33;--surface:#151a2f;--text:#e8ebf7;--muted:#9aa2bd;--line:#262c48;--accent:#7b93ff;--on-accent:#0d1020;
+  --easy:#3ddba0;--med:#f3a54a;--hard:#ff7b88;--code-bg:#090c1a;--code-fg:#e6e9f5;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;counter-reset:solved;padding-bottom:6rem;
+  background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3,.serif{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.01em;line-height:1.15}
+code,pre,textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.wrap{max-width:1020px;margin:0 auto;padding:0 1.25rem}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:.75rem;padding-bottom:.75rem}
+.logo{font-size:1.4rem;font-weight:700;text-decoration:none}
+.logo span{color:var(--accent)}
+.top nav a{margin-left:1.25rem;text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--text)}
+
+.hero{padding:3.5rem 0 1.5rem}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);margin:0 0 1rem;max-width:14ch}
+.hero p{max-width:52ch;color:var(--muted);font-size:1.1rem;margin:0 0 1.5rem}
+.start{display:inline-block;padding:.7rem 1.3rem;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.start:hover{filter:brightness(1.1)}
+
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:2rem 0 1.25rem}
+.pill{padding:.4rem 1rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);cursor:pointer;font-size:.92rem}
+.pill:hover{border-color:var(--accent)}
+body:has(#f-all:checked) [for="f-all"],body:has(#f-easy:checked) [for="f-easy"],
+body:has(#f-med:checked) [for="f-med"],body:has(#f-hard:checked) [for="f-hard"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+body:has(#f-easy:checked) .card:not(.easy),body:has(#f-med:checked) .card:not(.med),body:has(#f-hard:checked) .card:not(.hard){display:none}
+body:has(.sr:focus-visible) .pill{outline:0}
+
+.easy{--c:var(--easy)}.med{--c:var(--med)}.hard{--c:var(--hard)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.card{position:relative;display:flex;flex-direction:column;gap:.5rem;padding:1.15rem 1.15rem 1.15rem 1.4rem;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px 14px 14px 6px;text-decoration:none}
+.card:hover{border-color:var(--c);box-shadow:0 6px 0 -2px var(--c)}
+.card h3{margin:0;font-size:1.25rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.diff{align-self:flex-start;padding:.1rem .6rem;border:1px solid var(--c);border-radius:99px;color:var(--c);font-size:.82rem;font-weight:600}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.tags span{padding:.05rem .5rem;border-radius:4px;background:var(--bg);border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.tick{position:absolute;top:.9rem;right:.9rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--c);color:var(--surface);display:grid;place-items:center;font-size:.9rem;font-weight:700;opacity:var(--on,0)}
+
+[data-p]{--on:0}
+body:has(#s-two-sum:checked) [data-p="two-sum"],body:has(#s-valid-parentheses:checked) [data-p="valid-parentheses"],
+body:has(#s-fizz-buzz:checked) [data-p="fizz-buzz"],body:has(#s-longest-substring:checked) [data-p="longest-substring"],
+body:has(#s-merge-intervals:checked) [data-p="merge-intervals"],body:has(#s-trapping-rain-water:checked) [data-p="trapping-rain-water"]{--on:1}
+
+.how{margin:3rem 0 2rem;padding:1.25rem 1.4rem;background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+.how h2{margin:0 0 .5rem;font-size:1.4rem}
+.how ol{margin:0;padding-left:1.2rem;color:var(--muted)}
+footer{padding:1rem 0 2rem;color:var(--muted);font-size:.9rem}
+
+/* Problem workspace, opened with the URL hash */
+.ws{display:none;position:fixed;inset:0;z-index:20;overflow:auto;background:var(--bg);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.ws:target{display:block}
+.ws-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:1rem;padding:.7rem 1.25rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.ws-bar a{text-decoration:none;color:var(--accent);font-weight:600}
+.ws-bar h2{margin:0;font-size:1.2rem}
+.ws-in{display:grid;grid-template-columns:1fr;gap:1.5rem;max-width:1200px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+@media(min-width:900px){.ws-in{grid-template-columns:1fr 1fr}}
+.ws h3{font-size:1.1rem;margin:1.4rem 0 .4rem}
+.ws p{margin:.4rem 0}
+.ws code{padding:.05rem .35rem;border-radius:4px;background:var(--surface);border:1px solid var(--line);font-size:.9em}
+.ex{margin:.5rem 0;padding:.8rem 1rem;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:4px;font-size:.92rem}
+.ex div{margin:.1rem 0}
+.ws ul{margin:.3rem 0;padding-left:1.2rem}
+.editor{display:flex;flex-direction:column;gap:.75rem}
+.edhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem}
+textarea.code,pre.code{width:100%;margin:0;padding:1rem;border:0;border-radius:10px;background:var(--code-bg);color:var(--code-fg);font-size:.9rem;line-height:1.55;tab-size:4}
+textarea.code{min-height:300px;resize:vertical}
+pre.code{overflow-x:auto}
+.note{font-size:.85rem;color:var(--muted);margin:0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem}
+details[open] summary{margin-bottom:.5rem}
+summary{cursor:pointer;font-weight:600}
+.mark{display:inline-flex;align-items:center;gap:.6rem;align-self:flex-start;padding:.6rem 1.1rem;border:2px solid var(--c);border-radius:8px;cursor:pointer;font-weight:600;background:var(--surface)}
+.mark:hover{background:var(--bg)}
+.box{width:1.3rem;height:1.3rem;border:2px solid var(--c);border-radius:4px;display:grid;place-items:center;color:var(--c);font-size:.95rem;line-height:1}
+.box::before{content:"\2713";opacity:var(--on,0)}
+
+/* Solved counter, placed last so it can read the counter */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:.8rem;padding:.55rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:99px;box-shadow:0 4px 18px rgba(0,0,0,.12);font-weight:600;white-space:nowrap}
+.count::after{content:counter(solved) " of 6 solved"}
+.pips{display:flex;gap:.3rem}
+.pip{width:.8rem;height:.8rem;border-radius:50%;border:2px solid var(--line);background:linear-gradient(var(--accent),var(--accent)) center/100% 100% no-repeat;background-color:transparent}
+.pip{position:relative;overflow:hidden}
+.pip::after{content:"";position:absolute;inset:0;background:var(--accent);opacity:var(--on,0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
